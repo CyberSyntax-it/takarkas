@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+/* Token desain TakarKas v3 (Tema Samudra, terverifikasi kontras WCAG AA >= 4.5:1). */
+@theme {
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-num: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-bg: #F2F8FD;
+  --color-card: #FFFFFF;
+  --color-line: #D6E8F6;
+  --color-line-strong: #9EC5E3;
+  --color-ink: #0A2239;
+  --color-muted: #476582;    /* 6.08:1 di atas putih */
+  --color-muted-lg: #5A7694; /* 4.72:1 di atas putih */
+  --color-soft: #EBF6FF;
+
+  --color-abyss: #072A4D;
+  --color-ocean-mid: #0B4F8A;
+  --color-brand: #0284C7;
+  --color-brand-700: #0369A1; /* 5.93:1 untuk teks putih & teks kecil di atas putih */
+  --color-brand-400: #38BDF8;
+  --color-brand-50: #EBF6FF;
+  --color-brand-100: #CFEAFE;
+
+  --color-lagoon: #0D9488;
+  --color-lagoon-700: #0F766E;
+  --color-lagoon-50: #CCFBF1;
+
+  --color-warn: #D97706;
+  --color-warn-700: #B45309;
+  --color-warn-50: #FFFBEB;
+  --color-warn-100: #FEF3C7;
+  --color-danger: #DC2626;
+  --color-danger-50: #FEF2F2;
+
+  --color-ch-offline: #476582;
+  --color-ch-gofood: #0D9488;
+  --color-ch-grabfood: #0F766E;
+  --color-ch-shopeefood: #EA580C;
+
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --shadow-card: 0 1px 2px rgb(7 42 77 / 0.05);
+  --shadow-lift: 0 18px 36px -12px rgb(7 42 77 / 0.22), 0 4px 10px rgb(7 42 77 / 0.08);
+  --shadow-ocean: 0 12px 28px -12px rgb(7 42 77 / 0.34);
+  --ease-out: cubic-bezier(.2,.8,.2,1);
+}
+
+@layer base {
+  html { font-size: var(--root-size, 16px); -webkit-text-size-adjust: 100%; }
+  html[data-teks="besar"] { --root-size: 18px; }
+  html[data-teks="sangat-besar"] { --root-size: 20px; }
+  html, body, #root { height: 100%; }
+  html, body { overflow-x: clip; }
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    overscroll-behavior: contain;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]),
+  [role="radio"]:not([aria-disabled="true"]),
+  [role="switch"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  button, a, input, select, textarea, [role="button"] { touch-action: manipulation; }
+  input, select, textarea { font-size: max(16px, 1rem); }
+  :focus-visible { outline: 3px solid #0369A1; outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: var(--color-brand-100); color: var(--color-ink); }
+}
+
+/* Bila font utama tidak punya angka tabular, main.jsx memasang kelas ini sehingga nominal memakai font sistem. */
+html.num-fallback { --font-num: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+
+@utility num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; white-space: nowrap; }
+@utility card {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+@utility card-hover {
+  transition: border-color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+  &:hover {
+    border-color: #0369A1;
+  }
+}
+@utility hero-samudra {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(128deg, #072A4D 0%, #0B4F8A 56%, #0369A1 100%);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-ocean);
+}
+@utility glass-bar {
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+@utility press {
+  transition: transform 140ms var(--ease-out), background-color 140ms, border-color 140ms, color 140ms;
+  &:active:not(:disabled) { transform: scale(0.985); }
+}
+@utility btn {
+  @apply press inline-flex items-center justify-center gap-2 rounded-[var(--radius-btn)] px-4 min-h-11 font-bold select-none disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-brand-700 text-white hover:bg-[#075985];
+}
+@utility btn-outline {
+  @apply btn bg-card border border-line-strong text-ink hover:bg-soft hover:border-brand-700;
+}
+@utility btn-ghost { @apply btn bg-transparent text-ink hover:bg-soft; }
+@utility btn-danger { @apply btn bg-card border-2 border-danger text-danger hover:bg-danger-50; }
+@utility btn-icon { @apply press inline-flex items-center justify-center rounded-[var(--radius-btn)] min-w-11 min-h-11 text-ink hover:bg-soft; }
+@utility field-label { @apply block text-sm font-bold text-ink mb-1.5; }
+@utility field-help { @apply mt-1 text-sm text-muted; }
+@utility input {
+  @apply w-full min-h-12 rounded-[var(--radius-btn)] border border-line-strong bg-card px-3.5 text-ink placeholder:text-muted-lg;
+  transition: border-color 140ms, box-shadow 140ms;
+  &:focus { outline: none; border-color: var(--color-brand-700); box-shadow: 0 0 0 3px rgb(3 105 161 / 0.22); }
+  &[aria-invalid="true"] { border-color: var(--color-danger); }
+}
+@utility chip {
+  @apply press inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-card px-3.5 min-h-11 text-sm font-bold text-muted whitespace-nowrap hover:border-brand-700 hover:text-ink;
+  &[aria-pressed="true"], &[aria-selected="true"] {
+    background: var(--color-brand-700);
+    border-color: var(--color-brand-700);
+    color: #fff;
+  }
+}
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+@utility pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+@utility pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+@utility h-dvh-safe { height: 100vh; height: 100dvh; }
+
+@keyframes sheet-up { from { transform: translateY(20px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+@keyframes toast-in { from { transform: translateY(-10px); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes pop { 0% { transform: scale(.7); opacity: 0 } 65% { transform: scale(1.04); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes draw { from { stroke-dashoffset: 48 } to { stroke-dashoffset: 0 } }
+@keyframes shake { 0%,100% { transform: none } 25% { transform: translateX(-6px) } 75% { transform: translateX(6px) } }
+.anim-sheet { animation: sheet-up 200ms var(--ease-out); }
+.anim-fade { animation: fade-in 160ms ease-out; }
+.anim-toast { animation: toast-in 180ms var(--ease-out); }
+.anim-pop { animation: pop 220ms var(--ease-out); }
+.anim-draw { stroke-dasharray: 48; animation: draw 300ms 100ms var(--ease-out) both; }
+.anim-shake { animation: shake 240ms ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body > *:not(.laporan-cetak) { display: none !important; }
+  .laporan-cetak { display: block !important; color: #000; font-size: 11pt; }
+  .laporan-cetak table { width: 100%; border-collapse: collapse; }
+  .laporan-cetak th, .laporan-cetak td { border: 1px solid #999; padding: 3px 5px; text-align: left; }
+  .laporan-cetak td.r, .laporan-cetak th.r { text-align: right; }
+  .laporan-cetak tr, .laporan-cetak section { break-inside: avoid; }
+}
+.laporan-cetak { display: none; }
