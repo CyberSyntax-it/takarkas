@@ -12,7 +12,7 @@ const cspMeta = {
 };
 
 export default defineConfig({
-  base: '/takarkas/',
+  base: './',
   plugins: [react(), tailwindcss(), cspMeta],
   build: { target: 'es2020', sourcemap: false },
   esbuild: { pure: ['console.debug'], drop: ['debugger'] },
